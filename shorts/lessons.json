@@ -439,6 +439,25 @@
       "videoSha256": "5e23cc9142dce89b5ee4965c04c4b0a3f5ce672dd624b37d66f9d2c745709491",
       "width": 1000,
       "height": 750
+    },
+    {
+      "id": "inference-09-admission-outcomes",
+      "title": "Queued, dispatched, or rejected",
+      "group": "Shared inference paths",
+      "body": "With flow control enabled, the Endpoint Picker can queue a request before endpoint selection while the Gateway keeps the client connection open. After dispatch and endpoint selection, the Gateway forwards the request to vLLM, which has its own scheduler queue. If the queue TTL expires before dispatch and serving endpoints remain, the Gateway returns HTTP 429 without forwarding to vLLM.",
+      "post": "What happens when a request queues before reaching a model server?\n\nWith @_llm_d_ flow control enabled, the Endpoint Picker can queue the request for admission to the model server while the Gateway keeps the client connection open.\n\nAfter dispatch, the Endpoint Picker selects a model server and returns its address to the Gateway. The Gateway forwards the request to that server's scheduler.\n\nIf the queue time-to-live (TTL) expires before dispatch and the pool still has serving endpoints, the Gateway returns HTTP 429 without sending the request to vLLM.\n\nExplore Queues, then Admission, in the interactive diagram.\nhttps://alexagriffith.github.io/llm-d-course-site/shared-inference/#queues",
+      "src": "inference-09-admission-outcomes.mp4",
+      "poster": "posters/inference-09-admission-outcomes.jpg",
+      "learner": "https://alexagriffith.github.io/llm-d-course-site/shared-inference/#queues",
+      "animation": null,
+      "publication": {
+        "platform": "X",
+        "url": "https://x.com/alexa_griffith_/status/2130022121984184408",
+        "verifiedOn": "2026-12-08"
+      },
+      "videoSha256": "cf4cd6ea7947c18ad56145722f41d59a50ea5c078eb5bf3ead95058b139f33d4",
+      "width": 1000,
+      "height": 750
     }
   ],
   "policySource": "llm-d-router d4b8afd3"
