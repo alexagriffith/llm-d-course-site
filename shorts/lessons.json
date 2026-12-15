@@ -462,7 +462,7 @@
     {
       "id": "basics-decisions",
       "title": "The inference decision stack",
-      "course": "inference-basics",
+      "course": "inference-fundamentals",
       "group": "Inference basics",
       "body": "From fitting a model on GPUs to choosing a model server, inference decisions happen at several layers.",
       "post": "If you already know Kubernetes, what changes when you serve a model?\n\nServing a model involves decisions at several layers, from splitting a model across GPUs to choosing which pod or site handles a request.\n\nYou might start by getting a model to fit on a GPU. Then more requests arrive, and you have to decide how much work each server can handle, where to send the next request, and what should wait when the servers are busy.\n\nExplore the stack (slides):\nhttps://docs.google.com/presentation/d/1pdyl396iVAFN6yj58zowZNYHRSAigh53BaKIZ27-wmE/edit#slide=id.p2",
@@ -482,7 +482,7 @@
     {
       "id": "basics-first-token",
       "title": "From prompt to first token",
-      "course": "inference-basics",
+      "course": "inference-fundamentals",
       "group": "Inference basics",
       "body": "Follow a successful request through an Envoy gateway, llm-d Endpoint Picker and a selected vLLM replica. The model-server detail shows tokenization, scheduling, prefill and sampling; this is a scoped path, not the entire network.",
       "post": "What happens between sending a prompt and getting the first token?\n\nIn this example with @_llm_d_ and @vllm_project , your request first reaches a gateway. That gateway consults llm-d's Endpoint Picker, which scores and picks a vLLM pod to route to, and then the gateway forwards the request to the selected vLLM replica.\n\nNext, vLLM tokenizes the prompt and queues the request for execution. Then, prefill processes the prompt tokens, and sampling produces the first output token. Envoy streams the generated text back to your app.",
@@ -502,7 +502,7 @@
     {
       "id": "basics-gpu-memory",
       "title": "What uses GPU memory?",
-      "course": "inference-basics",
+      "course": "inference-fundamentals",
       "group": "Inference basics",
       "body": "Model weights are only part of GPU memory use. Requests also need KV cache and execution memory.",
       "post": "Getting the model to fit on a GPU is only the start.\n\nThe model weights are stored in GPU memory, and serving requests also requires memory. As the model processes each request, it stores attention keys and values in the KV cache so it can reuse them when generating the next token.\n\nFor models using full causal self-attention, each token can attend to all preceding tokens in the sequence. The KV cache retains the keys and values for those processed tokens, so longer prompts and generated responses require more KV-cache space.\n\nRequests running at the same time share that capacity. The more cache space each request needs, the fewer requests can fit at once. In the animation, yellow shows KV-cache space in use.\n\nInside the model server (slides):\nhttps://docs.google.com/presentation/d/1pdyl396iVAFN6yj58zowZNYHRSAigh53BaKIZ27-wmE/edit#slide=id.p3",
@@ -522,7 +522,7 @@
     {
       "id": "basics-parallelism",
       "title": "Using multiple GPUs",
-      "course": "inference-basics",
+      "course": "inference-fundamentals",
       "group": "Inference basics",
       "body": "Compare tensor, expert and data parallelism: they distribute different parts of inference work.",
       "post": "How do we use multiple GPUs to serve a model?\n\n\nTo fit a larger model or leave more GPU memory for KV cache, tensor parallelism splits weight matrices and computation within model layers across GPUs.\n\n\nFor a mixture-of-experts model, expert parallelism spreads the memory and compute load of its experts across GPUs, and each token is routed to its selected experts.\n\n\nTo handle more requests at once, data parallelism runs model replicas that process different requests.\n\n\nThese approaches can work together in the same model. For a mixture-of-experts model, vLLM can split attention computation across GPUs with tensor parallelism and process different requests with data parallelism. Also, at each expert layer, tokens are then routed to the GPUs that hold their selected experts.\n\n\nExplore these three approaches in the slides:\nhttps://docs.google.com/presentation/d/1pdyl396iVAFN6yj58zowZNYHRSAigh53BaKIZ27-wmE/edit#slide=id.p4",
@@ -542,7 +542,7 @@
     {
       "id": "basics-model-state",
       "title": "Routing with model-server state",
-      "course": "inference-basics",
+      "course": "inference-fundamentals",
       "group": "Routing and capacity",
       "body": "Request count alone does not describe model-server work. This example compares server state and KV-cache pressure when placing a request; it is not a throughput benchmark.",
       "post": "Why look at the state of a model server before routing the next request?\n\n\nAs model servers (like vLLM) run requests, their GPUs' KV caches occupy GPU memory alongside the model weights. When the server is at capacity, incoming requests start to fill its queue.\n\n\nWithin a pool of available model servers, one may have capacity to process a request quickly while another is saturated with a queue. Metrics like running requests, queue depth and KV-cache use enable @llm_d to score the available servers and choose the best-fit server to route the next request to.\n\n\nvLLM\u2019s performance guide:\nhttps://docs.vllm.ai/en/stable/configuration/optimization/",
@@ -562,7 +562,7 @@
     {
       "id": "basics-common-parallelisms",
       "title": "Common parallelisms in LLM inference",
-      "course": "inference-basics",
+      "course": "inference-fundamentals",
       "group": "A visual reference",
       "body": "A single moving reference compares tensor, pipeline, context, data and expert parallelism. Pause or open the video directly to inspect the complete diagram.",
       "post": "Common parallelisms in LLM inference\n\nTensor, pipeline, context, data, and expert parallelism distribute inference across GPUs in different ways.\n\nThe choice depends on what you need, from fitting a larger model to processing a longer context or serving more requests.",

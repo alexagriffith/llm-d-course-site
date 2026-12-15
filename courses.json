@@ -1,16 +1,9 @@
 [
   {
-    "id": "inference-basics",
-    "title": "Inference basics: short lessons",
-    "href": "shorts/inference-basics.html",
-    "description": "Follow a prompt to its first token, see what uses GPU memory, and compare ways to use multiple GPUs. Some Kubernetes familiarity helps.",
-    "action": "Explore short lessons \u2192"
-  },
-  {
     "id": "inference-fundamentals",
     "title": "Inference fundamentals",
     "href": "chapter.html?c=inference-fundamentals",
-    "description": "Inference architecture, the inference stack, GPU parallelism, CPU/GPU balance, and agents in production.",
+    "description": "Follow a request, understand GPU memory, compare ways to use multiple GPUs, and explore the wider serving system.",
     "action": "Start course \u2192"
   },
   {

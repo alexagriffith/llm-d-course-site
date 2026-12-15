@@ -324,33 +324,55 @@
         "groups": [
           {
             "id": "architecture-serving",
-            "title": "Architecture and serving",
+            "title": "Follow a request",
             "items": [
-              "rhaii-arch",
-              "inf-stack"
+              "basics-first-token",
+              "inf-stack",
+              "rhaii-arch"
             ]
           },
           {
-            "id": "hardware-scaling",
-            "title": "Hardware and scaling",
+            "id": "memory-capacity",
+            "title": "Memory and capacity",
             "items": [
-              "gpu-par",
+              "basics-gpu-memory",
+              "basics-model-state",
               "cpu-gpu"
             ]
           },
           {
-            "id": "production-applications",
-            "title": "Production applications",
+            "id": "hardware-scaling",
+            "title": "Using multiple GPUs",
             "items": [
+              "basics-parallelism",
+              "gpu-par",
+              "basics-common-parallelisms"
+            ]
+          },
+          {
+            "id": "production-applications",
+            "title": "The wider serving system",
+            "items": [
+              "basics-decisions",
               "agents"
             ]
           }
         ],
         "items": [
           {
-            "id": "rhaii-arch",
-            "title": "Inference architecture",
-            "src": "inference-architecture.mp4"
+            "id": "basics-first-token",
+            "title": "From prompt to first token",
+            "lead": "Follow a successful request through an Envoy gateway, llm-d Endpoint Picker and a selected vLLM replica. The model-server detail shows tokenization, scheduling, prefill and sampling; this is a scoped path, not the entire network.",
+            "src": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/basics-first-token.mp4",
+            "poster": "shorts/posters/basics-first-token.jpg",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2125280850036048359",
+              "verifiedOn": "2026-11-24"
+            },
+            "videoSha256": "9f9db86056a777948f6431fbcaa96d35ebedfab68da36d241f11438fe6156cfa",
+            "width": 1000,
+            "height": 800
           },
           {
             "id": "inf-stack",
@@ -358,14 +380,94 @@
             "src": "inference-stack.mp4"
           },
           {
-            "id": "gpu-par",
-            "title": "GPU parallelism",
-            "src": "gpu-parallelism-final-aug17.mp4"
+            "id": "rhaii-arch",
+            "title": "Inference architecture",
+            "src": "inference-architecture.mp4"
+          },
+          {
+            "id": "basics-gpu-memory",
+            "title": "What uses GPU memory?",
+            "lead": "Model weights are only part of GPU memory use. Requests also need KV cache and execution memory.",
+            "src": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/basics-gpu-memory.mp4",
+            "poster": "shorts/posters/basics-gpu-memory.jpg",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2125781102371443142",
+              "verifiedOn": "2026-11-25"
+            },
+            "videoSha256": "41f8f98ef660aacfa77730cfdafbd37722c80a299cdf4d838e73331b415a314e",
+            "width": 1080,
+            "height": 730
+          },
+          {
+            "id": "basics-model-state",
+            "title": "Routing with model-server state",
+            "lead": "Request count alone does not describe model-server work. This example compares server state and KV-cache pressure when placing a request; it is not a throughput benchmark.",
+            "src": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/basics-model-state.mp4",
+            "poster": "shorts/posters/basics-model-state.jpg",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2130912064952565815",
+              "verifiedOn": "2026-12-10"
+            },
+            "videoSha256": "eac8b746ced1c4834d6d8ba7ea92fa2d147e6bc30cc69f563086e78367226131",
+            "width": 1080,
+            "height": 760
           },
           {
             "id": "cpu-gpu",
             "title": "The CPU-to-GPU ratio shift",
             "src": "cpu-gpu-ratio-shift.mp4"
+          },
+          {
+            "id": "basics-parallelism",
+            "title": "Using multiple GPUs",
+            "lead": "Compare tensor, expert and data parallelism: they distribute different parts of inference work.",
+            "src": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/basics-parallelism.mp4",
+            "poster": "shorts/posters/basics-parallelism.jpg",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2129976027048816957",
+              "verifiedOn": "2026-12-07"
+            },
+            "videoSha256": "61fe8ab521fee1e3dfdb9a4a6d65a1050aa500d1039a9fd10a7bedf9f5c16a78",
+            "width": 1080,
+            "height": 760
+          },
+          {
+            "id": "gpu-par",
+            "title": "GPU parallelism",
+            "src": "gpu-parallelism-final-aug17.mp4"
+          },
+          {
+            "id": "basics-common-parallelisms",
+            "title": "Common parallelisms in LLM inference",
+            "lead": "A single moving reference compares tensor, pipeline, context, data and expert parallelism. Pause or open the video directly to inspect the complete diagram.",
+            "src": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/basics-common-parallelisms.mp4",
+            "poster": "shorts/posters/basics-common-parallelisms.jpg",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2131232370632409396",
+              "verifiedOn": "2026-12-15"
+            },
+            "videoSha256": "124c637a288e58b95e303881bfdd52ca24ff67fac7944563e20d4e911d411b1b",
+            "width": 2540,
+            "height": 1940
+          },
+          {
+            "id": "basics-decisions",
+            "title": "The inference decision stack",
+            "lead": "From fitting a model on GPUs to choosing a model server, inference decisions happen at several layers.",
+            "src": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/basics-decisions.mp4",
+            "poster": "shorts/posters/basics-decisions.jpg",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2123438928959090956",
+              "verifiedOn": "2026-11-19"
+            },
+            "videoSha256": "742c1c729ffd4cad5786a20a795ab8e990ec1353821bc765139a340883f8ffa0",
+            "width": 920,
+            "height": 700
           },
           {
             "id": "agents",

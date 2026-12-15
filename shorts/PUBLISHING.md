@@ -1,6 +1,6 @@
 # Public short courses
 
-This is one part of the Inference Engineering learning hub. Keep Flow control and Shared inference as distinct courses alongside llm-d foundations and the Red Hat AI inference platform chapter. The root hub is the single course selector; courses.json owns course names and routes. The interactive learners remain the maintained references.
+This is one part of the Inference Engineering learning hub. Keep Flow control and Shared inference as distinct courses alongside llm-d foundations and the Red Hat AI inference platform chapter. The root hub is the single course selector; courses.json owns course names and routes. Introductory request, memory and parallelism lessons belong in the existing Inference fundamentals course; short duration alone does not justify a separate course. Reuse the appropriate existing learning path before creating another. The interactive learners remain the maintained references.
 
 Eligible finished lessons enter `lessons.json` through either verified public publication or explicit clearance by Alexa for release on this site. Drafts, held/rejected versions and review-ready exports without public clearance stay private. This policy applies across all series and formats; courses.json and the appropriate chapter manifests must also be reconciled. Never infer social publication from a site release.
 
