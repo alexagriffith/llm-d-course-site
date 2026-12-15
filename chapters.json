@@ -137,7 +137,7 @@
           },
           {
             "id": "ch1-5-p1",
-            "label": "1.5 · Part 1",
+            "label": "1.5 \u00b7 Part 1",
             "title": "Inside HTTPRoute",
             "lead": "A closer look at HTTPRoute on its own: how it matches a request by path prefix and headers and points it at a backend.",
             "src": "01.5-part1-into-inferencepool.mp4",
@@ -153,7 +153,7 @@
           },
           {
             "id": "ch1-5-p2",
-            "label": "1.5 · Part 2",
+            "label": "1.5 \u00b7 Part 2",
             "title": "Inside InferencePool",
             "lead": "What InferencePool declares, and how the Endpoint Picker routes a request to a ready pod using policies and live metrics like queue depth and cache use.",
             "src": "01.5-part2-inside-inferencepool.mp4",
@@ -169,7 +169,7 @@
           },
           {
             "id": "ch1-6-p1",
-            "label": "1.6 · Part 1",
+            "label": "1.6 \u00b7 Part 1",
             "title": "Inside InferenceObjective",
             "lead": "What an InferenceObjective declares, and how the Endpoint Picker reads the priority for a request from the objective named in the header.",
             "src": "01.6-part1-inside-inferenceobjective.mp4",
@@ -208,7 +208,7 @@
               "points": [
                 "The gateway asks the Endpoint Picker to choose an endpoint, then forwards the request to the selected model server.",
                 "In this utilization-detector example, reported queue depth and KV-cache use supply the saturation signal.",
-                "Flow control holds queued requests when pool saturation reaches their priority band’s dispatch ceiling. This can happen before every endpoint is saturated.",
+                "Flow control holds queued requests when pool saturation reaches their priority band\u2019s dispatch ceiling. This can happen before every endpoint is saturated.",
                 "When the band can dispatch, a request proceeds to endpoint selection. Configured routing policies choose its destination; passing the dispatch gate does not guarantee immediate model execution."
               ]
             },
@@ -257,6 +257,48 @@
                 "With an inflight-load-producer, the queue-depth term includes an estimate for in-flight requests the latest scrape does not yet reflect."
               ]
             }
+          },
+          {
+            "id": "endpoint-admission",
+            "title": "Admission before model-server selection",
+            "lead": "The Endpoint Picker runs admission checks before model-server selection. This published revision shows the checks conceptually; Admitter plugins are evaluated in sequence, despite their side-by-side presentation here.",
+            "src": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/endpoint-admission.mp4",
+            "poster": "shorts/posters/endpoint-admission.jpg",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2123918198630125826",
+              "verifiedOn": "2026-11-20"
+            },
+            "videoSha256": "e521b462978af459f1760ab8784d4dff2d0be0a090e1c4d34700532d01b0ad73",
+            "width": 1920,
+            "height": 1080,
+            "details": {
+              "summary": "Original published explanation",
+              "points": [
+                "The Endpoint Picker runs admission checks before model-server selection. This published revision shows the checks conceptually; Admitter plugins are evaluated in sequence, despite their side-by-side presentation here."
+              ]
+            }
+          },
+          {
+            "id": "endpoint-admission-controller",
+            "title": "The admission controller",
+            "lead": "The admission controller can reject a sheddable request at a configured load threshold. Passing this check permits later checks; it does not guarantee serving.",
+            "src": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/endpoint-admission-controller.mp4",
+            "poster": "shorts/posters/endpoint-admission-controller.jpg",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2124196001279848860",
+              "verifiedOn": "2026-11-21"
+            },
+            "videoSha256": "a062ca8f95e1052b38f48c7ec8341354a4937efe05cdcab04c577ca710d616b9",
+            "width": 1920,
+            "height": 1080,
+            "details": {
+              "summary": "Original published explanation",
+              "points": [
+                "The admission controller can reject a sheddable request at a configured load threshold. Passing this check permits later checks; it does not guarantee serving."
+              ]
+            }
           }
         ]
       },
@@ -266,12 +308,12 @@
         "items": [
           {
             "id": "rhaii-p1",
-            "title": "Part 1 — Inference platform",
+            "title": "Part 1 \u2014 Inference platform",
             "src": "rhaii-part1.mp4"
           },
           {
             "id": "rhaii-p2",
-            "title": "Part 2 — Model deployment",
+            "title": "Part 2 \u2014 Model deployment",
             "src": "rhaii-part2-web-15mb.mp4"
           }
         ]

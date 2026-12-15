@@ -2,9 +2,10 @@ function linkedText(element,text){
  const pattern=/https:\/\/[^\s]+/g;let start=0;
  for(const match of text.matchAll(pattern)){element.append(document.createTextNode(text.slice(start,match.index)));const a=document.createElement('a');a.href=match[0];a.textContent=match[0];element.append(a);start=match.index+match[0].length}element.append(document.createTextNode(text.slice(start)));
 }
+import '../scripts/lesson-eligibility.js';
 const data=await fetch('lessons.json').then(r=>r.json());
 const root=document.getElementById('lessons'),nav=document.getElementById('contents');root.textContent='';
-const selected=data.lessons.filter(item=>item.publication?.url).filter(item=>(item.course||(item.id.startsWith('inference-')?'shared-inference':'flow-control'))===document.body.dataset.course);
+const selected=data.lessons.filter(item=>globalThis.isPublicLesson(item)).filter(item=>(item.course||(item.id.startsWith('inference-')?'shared-inference':'flow-control'))===document.body.dataset.course);
 for(const [i,item] of selected.entries()){
  const a=document.createElement('a');a.href='#'+item.id;a.textContent=`${i+1}. ${item.title}`;nav.append(a);
  const card=document.createElement('article');card.id=item.id;
@@ -21,9 +22,9 @@ for(const [i,item] of selected.entries()){
  player.append(video,play);
  video.addEventListener('play',()=>document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause()}));
  const tools=document.createElement('div');tools.className='tools';
- const link=document.createElement('a');link.href=item.learner;link.textContent='Open the learner →';tools.append(link);const original=document.createElement('a');original.href=item.publication.url;original.textContent='Published post ↗';tools.append(original);
+ const link=document.createElement('a');link.href=item.learner;link.textContent='Open the learner →';tools.append(link);const original=document.createElement('a');if(item.publication?.url){original.href=item.publication.url;original.textContent='Published post ↗';tools.append(original)}else{original.textContent='Released on this site';tools.append(original)}
  if(item.animation){const button=document.createElement('button');button.textContent='Try the animation';button.setAttribute('aria-expanded','false');let frame;button.onclick=()=>{if(frame){frame.remove();frame=null;player.hidden=false;button.textContent='Try the animation';button.setAttribute('aria-expanded','false');return}video.pause();player.hidden=true;frame=document.createElement('iframe');frame.src=item.animation;frame.title=item.title+' interactive animation';player.after(frame);button.textContent='Show video';button.setAttribute('aria-expanded','true')};tools.prepend(button)}
- const details=document.createElement('details'),summary=document.createElement('summary'),post=document.createElement('pre');summary.textContent='Post text';linkedText(post,item.post);details.append(summary,post);
+ const details=document.createElement('details'),summary=document.createElement('summary'),post=document.createElement('pre');summary.textContent=item.publication?.url?'Original post text':'Lesson notes';linkedText(post,item.post);details.append(summary,post);
  card.append(group,title,intro,player,message,tools,details);root.append(card);
 }
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();

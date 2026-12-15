@@ -1,37 +1,44 @@
 [
   {
+    "id": "inference-basics",
+    "title": "Inference basics: short lessons",
+    "href": "shorts/inference-basics.html",
+    "description": "Follow a prompt to its first token, see what uses GPU memory, and compare ways to use multiple GPUs. Some Kubernetes familiarity helps.",
+    "action": "Explore short lessons \u2192"
+  },
+  {
     "id": "inference-fundamentals",
     "title": "Inference fundamentals",
     "href": "chapter.html?c=inference-fundamentals",
     "description": "Inference architecture, the inference stack, GPU parallelism, CPU/GPU balance, and agents in production.",
-    "action": "Start course →"
+    "action": "Start course \u2192"
   },
   {
     "id": "foundations",
     "title": "llm-d foundations",
     "href": "chapter.html?c=chapter-01",
     "description": "Start with request routing, KV cache reuse, and the Kubernetes objects that connect gateways to model servers.",
-    "action": "Start course →"
+    "action": "Start course \u2192"
   },
   {
     "id": "shared-inference",
     "title": "Shared inference",
     "href": "shorts/shared-inference.html",
     "description": "Follow live requests, batch jobs, and background applications from submission to result retrieval.",
-    "action": "Start course →"
+    "action": "Start course \u2192"
   },
   {
     "id": "flow-control",
     "title": "Flow control",
     "href": "shorts/flow-control.html",
     "description": "Explore shared capacity, admission, priority bands, fairness, and request ordering.",
-    "action": "Start course →"
+    "action": "Start course \u2192"
   },
   {
     "id": "red-hat-ai-platform",
     "title": "Red Hat AI inference platform",
     "href": "chapter.html?c=red-hat-ai-platform",
     "description": "A two-part walkthrough of the platform and what gets created when you deploy a model.",
-    "action": "Open chapter →"
+    "action": "Open chapter \u2192"
   }
 ]
