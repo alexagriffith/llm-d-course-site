@@ -65,3 +65,7 @@ Run `node scripts/check-shared-inference.cjs` before publishing changes to it.
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
+
+## Static learning references
+
+Finished published/explicitly cleared stills belong in the appropriate existing course, not a separate course based only on format. A chapters.json item uses `image`, `imageSha256`, `alt`, `width`, `height` and its public release evidence; media stays in GitHub release storage. The chapter player provides the overview and an explicit full-resolution link for native image zoom. Preserve original bytes and publication provenance. Dense references must state their viewing limitation rather than claim phone-inline readability. Run the maintained course check and inspect image load, mobile layout, source link and full-resolution viewing.

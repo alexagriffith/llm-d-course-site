@@ -11,3 +11,9 @@ assert(!isPublicLesson({...released,siteRelease:{...released.siteRelease,videoSh
 assert(!isPublicLesson({...released,siteRelease:{...released.siteRelease,authorization:''}}));
 assert(!isPublicLesson({...published,publication:{...published.publication,verifiedOn:undefined}}));
 console.log('PASS: published and explicitly cleared site-first releases; drafts, holds, withdrawals and mismatched evidence rejected.');
+
+const image = {image:'reference.png',imageSha256:videoSha256,siteRelease:{state:'public-ready',authorizedBy:'Alexa Griffith',authorizedOn:'2026-12-15',authorization:'Explicit permission to release this exact finished image.',imageSha256:videoSha256}};
+assert(isPublicLesson(image));
+assert(!isPublicLesson({...image,siteRelease:{...image.siteRelease,imageSha256:'b'.repeat(64)}}));
+assert(!isPublicLesson({...image,status:'draft'}));
+console.log('PASS: site-first image clearance binds the image hash; mismatches and drafts rejected.');

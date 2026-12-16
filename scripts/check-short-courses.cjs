@@ -26,3 +26,19 @@ for(const lesson of data.lessons.filter(x=>x.course==='inference-fundamentals'))
 }
 assert(fs.readFileSync(path.join(dir,'inference-basics.html'),'utf8').includes("'../chapter.html?c=inference-fundamentals'+location.hash"));
 console.log('PASS: one fundamentals course, complete section coverage, exact media bindings and preserved old lesson anchors.');
+
+for(const chapter of JSON.parse(fs.readFileSync(path.join(root,'chapters.json'))).course.chapters){
+ for(const item of chapter.items.filter(x=>x.image)){
+  assert(isPublicLesson(item),'Missing static-reference release evidence '+item.id);
+  assert(/^[a-f0-9]{64}$/.test(item.imageSha256),'Missing image hash '+item.id);
+  assert(typeof item.alt==='string'&&item.alt.trim(),'Missing image description '+item.id);
+  assert(item.width>0&&item.height>0,'Missing image dimensions '+item.id);
+  assert(/^https:\/\/github.com\/alexagriffith\/llm-d-course-site\/releases\/download\//.test(item.image),'Image must use maintained release storage');
+  assert(chapter.groups.some(g=>g.items.includes(item.id)),'Static reference missing course section '+item.id);
+ }
+}
+console.log('PASS: static references have public-release evidence, hashes, descriptions, dimensions and course placement.');
+
+assert(fs.existsSync(path.join(root,'reference.html')),'Missing full-resolution reference viewer');
+assert(fs.readFileSync(path.join(root,'site.js'),'utf8').includes("'reference.html?id=' + encodeURIComponent(item.id)"),'Static viewer link is missing');
+console.log('PASS: static references open the image viewer, not an attachment-download URL.');

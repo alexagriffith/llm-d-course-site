@@ -35,7 +35,8 @@
               "ch1-5-p1",
               "ch1-5-p2",
               "ch1-6-p1",
-              "ch1-k8s"
+              "ch1-k8s",
+              "routing-configuration-reference"
             ]
           },
           {
@@ -297,6 +298,31 @@
               "summary": "Original published explanation",
               "points": [
                 "The admission controller can reject a sheddable request at a configured load threshold. Passing this check permits later checks; it does not guarantee serving."
+              ]
+            }
+          },
+          {
+            "id": "routing-configuration-reference",
+            "title": "llm-d routing configuration",
+            "lead": "A detailed reference connecting routing resources to the components they configure. Open the full-resolution image to zoom into the YAML and annotations.",
+            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-configuration-reference.png",
+            "imageSha256": "89fda8c209d698c468bdd362be84002170d0b3f13ba3406d9952091585174219",
+            "alt": "Routing configuration reference: Gateway and HTTPRoute attachment; HTTPRoute to InferencePool; InferencePool selection of model-server pods and reference to the Endpoint Picker Service; objective-based priority when configured; and the Gateway forwarding a request to a selected vLLM pod. Configuration references and numbered request paths are distinct.",
+            "width": 2400,
+            "height": 3470,
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2133010505644294450",
+              "verifiedOn": "2026-12-15"
+            },
+            "details": {
+              "summary": "How to use this reference",
+              "points": [
+                "Start with the configuration relationships, then follow the numbered request example.",
+                "HTTPRoute matches the request and refers to an InferencePool. The pool identifies the model-server set and references the Endpoint Picker Service.",
+                "The Endpoint Picker makes a per-request endpoint decision; the Gateway forwards the request. Configuration references are not additional payload hops.",
+                "Treat YAML as scoped excerpts, not a complete deployment manifest. Queueing depends on flow control being enabled.",
+                "The overview is dense on a phone. Open the full-resolution image and zoom rather than expecting every YAML field to be readable inline."
               ]
             }
           }

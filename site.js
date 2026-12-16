@@ -112,7 +112,16 @@ function walkPartEl(item, resolver, index) {
 
   const panel = document.createElement('div');
   panel.className = 'panel';
-  if (resolver.playable(item.src)) {
+  if (item.image) {
+    const image = document.createElement('img');
+    image.src = item.image;
+    image.alt = item.alt;
+    image.loading = 'lazy';
+    image.width = item.width;
+    image.height = item.height;
+    image.style.cssText = 'display:block;width:100%;height:auto';
+    panel.appendChild(image);
+  } else if (resolver.playable(item.src)) {
     const v = document.createElement('video');
     v.controls = true; v.preload = 'none'; v.playsInline = true;
     v.src = resolver.src(item.src);
@@ -126,6 +135,16 @@ function walkPartEl(item, resolver, index) {
     panel.appendChild(m);
   }
   part.appendChild(panel);
+
+  if (item.image) {
+    const full = document.createElement('a');
+    full.href = 'reference.html?id=' + encodeURIComponent(item.id);
+    full.textContent = 'Open full-resolution image (zoom) ↗';
+    full.className = 'back-link';
+    full.target = '_blank';
+    full.rel = 'noopener';
+    part.appendChild(full);
+  }
 
   if (item.publication?.url) {
     const source = document.createElement('a');

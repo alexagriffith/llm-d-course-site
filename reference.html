@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning reference</title>
+<style>
+body{margin:0;padding:20px;font:17px/1.5 system-ui;background:#fcfaf5;color:#28252b}h1{font:30px Georgia;margin:12px 0}a{color:#654180}button{font:inherit;padding:8px 14px;margin:0 12px 12px 0}#viewport{overflow:auto;max-height:80vh;border:1px solid #d9d3dc;background:white}img{display:block;width:100%;height:auto}#message{max-width:70ch}
+</style>
+<a id="back" href="./">← All courses</a><h1 id="title">Learning reference</h1>
+<p id="message">Loading reference…</p><button id="size" hidden>Read at full size</button>
+<div id="viewport" tabindex="0" role="region" aria-label="Reference image; scroll to read at full size"></div>
+<script type="module">
+const id=new URLSearchParams(location.search).get('id');
+try {
+ const data=await fetch('chapters.json').then(r=>{if(!r.ok)throw Error();return r.json()});
+ const chapter=data.course.chapters.find(c=>c.items.some(i=>i.id===id&&i.image));
+ if(!chapter)throw Error();
+ const item=chapter.items.find(i=>i.id===id), image=document.createElement('img');
+ document.title=item.title+' · Learning reference';document.getElementById('title').textContent=item.title;
+ document.getElementById('back').href='chapter.html?c='+encodeURIComponent(chapter.id)+'#'+encodeURIComponent(id);
+ document.getElementById('back').textContent='← Back to '+(chapter.id==='chapter-01'?'llm-d foundations':chapter.title);
+ image.src=item.image;image.alt=item.alt;image.width=item.width;image.height=item.height;
+ document.getElementById('viewport').append(image);
+ const message=document.getElementById('message'), size=document.getElementById('size');
+ image.onload=()=>{message.textContent='Overview: choose “Read at full size” for the small annotations, then scroll within the image. Fit the image again to return to the overview.';size.hidden=false};
+ image.onerror=()=>{message.textContent='The image could not load. Return to the course and try again.'};
+ let full=false;size.onclick=()=>{full=!full;image.style.width=full?item.width+'px':'100%';size.textContent=full?'Fit image':'Read at full size';size.setAttribute('aria-pressed',String(full))};
+} catch {document.getElementById('message').textContent='Reference not found. Return to the course list to choose a published reference.'}
+</script></html>
