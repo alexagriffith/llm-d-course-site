@@ -4,24 +4,24 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Chapter · Inference Engineering, Explained</title>
-  <link rel="stylesheet" href="style.css?v=20261221-carousel" />
-<link rel="stylesheet" href="course-navigation.css?v=20261221-simple-navigation"></head>
+  <link rel="stylesheet" href="style.css?v=20261221-ui-review" />
+<link rel="stylesheet" href="course-navigation.css?v=20261221-ui-review"></head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <div class="wrap">
-    <header class="hero hero--split">
+    <header class="hero">
       <button class="theme-toggle" id="theme-toggle" type="button">Dark</button>
       <div class="hero-copy">
         <a class="back-link" href="index.html">← All courses</a>
         <h1 id="chapter-title">Loading…</h1>
         <nav class="course-navigation" data-course-nav="chapter" aria-label="Courses"></nav>
       </div>
-      <div class="hero-figure" id="hero-figure" aria-hidden="true"></div>
     </header>
   </div>
 
   <main class="wrap" id="content"></main>
 
-  <script src="site.js?v=20261221-carousel"></script>
+  <script src="site.js?v=20261221-ui-review"></script>
   <script>
     (async () => {
       const data = await loadData();
@@ -53,38 +53,5 @@
     });
   </script>
 
-  <!-- Chapter diagram: an abstract layered inference stack that echoes the
-       top-to-bottom walkthrough. No labels, no motion — rendered directly
-       (not inside DiagramCanvas) so it's a still image. Loaded lazily; if the
-       CDN is unreachable the hero is just copy. -->
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/@babel/standalone@7/babel.min.js" crossorigin></script>
-  <script src="ds-bundle.js"></script>
-  <script type="text/babel" data-presets="react">
-    (function mountChapterFigure() {
-      const mount = document.getElementById('hero-figure');
-      const NS = window.InteractiveTechDesignSystem_187b8b;
-      if (!mount || !window.React || !window.ReactDOM || !NS) return;
-      const { IsoStack } = NS;
-      if (!IsoStack) return;
-
-      function ChapterFigure() {
-        return (
-          <div style={{display:'flex', justifyContent:'center', alignItems:'center', minHeight:300}}>
-            <IsoStack width={230} gap={40} spread={20} axisLine={false}
-              layers={[
-                {color:'var(--stream-blue)'},
-                {color:'var(--mix-tint)'},
-                {color:'var(--mix)'},
-                {color:'var(--stream-red)'}
-              ]} />
-          </div>
-        );
-      }
-      ReactDOM.createRoot(mount).render(<ChapterFigure />);
-      mount.removeAttribute('aria-hidden');
-    })();
-  </script>
-<script type="module" src="courses.js?v=20261221-simple-navigation"></script></body>
+<script type="module" src="courses.js?v=20261221-ui-review"></script></body>
 </html>

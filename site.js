@@ -79,7 +79,7 @@ function figureEl(item, resolver) {
 }
 
 // --- a walkthrough part: label · serif title · lead · embedded video ---
-function walkPartEl(item, resolver, index) {
+function walkPartEl(item, resolver, index, headingLevel = 'h2') {
   const part = document.createElement('article');
   part.className = 'walk-part reveal';
   part.id = item.id;
@@ -89,7 +89,7 @@ function walkPartEl(item, resolver, index) {
 
   // The part number (e.g. "1.1") reads as a quiet prefix inside the title rather
   // than a separate eyebrow, to keep the header uncluttered.
-  const t = document.createElement('h2');
+  const t = document.createElement(headingLevel);
   t.className = 'walk-title';
   if (item.label) {
     const num = document.createElement('span');
@@ -241,6 +241,39 @@ function chapterNavEl(groups) {
   return nav;
 }
 
+// Read dense diagrams without leaving the course page.
+function openDiagram(item, trigger) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'diagram-reader';
+  dialog.setAttribute('aria-label', item.title);
+  const toolbar = document.createElement('div');
+  toolbar.className = 'diagram-reader-toolbar';
+  const title = document.createElement('strong'); title.textContent = item.title;
+  const zoomOut = document.createElement('button'); zoomOut.type = 'button';
+  zoomOut.textContent = '−'; zoomOut.setAttribute('aria-label', 'Zoom out');
+  const zoomIn = document.createElement('button'); zoomIn.type = 'button';
+  zoomIn.textContent = '+'; zoomIn.setAttribute('aria-label', 'Zoom in');
+  const fit = document.createElement('button'); fit.type = 'button'; fit.textContent = 'Fit width';
+  const close = document.createElement('button'); close.type = 'button'; close.textContent = 'Close';
+  const viewport = document.createElement('div'); viewport.className = 'diagram-reader-viewport';
+  viewport.tabIndex = 0; viewport.setAttribute('aria-label', 'Diagram; use arrow keys to scroll');
+  const image = document.createElement('img');
+  image.src = item.image; image.alt = item.alt; image.width = item.width; image.height = item.height;
+  let scale = Math.min(.75, 1200 / item.width);
+  function resize() {
+    image.style.width = Math.round(item.width * scale) + 'px';
+    zoomOut.disabled = scale <= .25; zoomIn.disabled = scale >= 2;
+  }
+  zoomIn.addEventListener('click', () => { scale = Math.min(2, scale + .25); resize(); });
+  zoomOut.addEventListener('click', () => { scale = Math.max(.25, scale - .25); resize(); });
+  fit.addEventListener('click', () => { image.style.width = '100%'; });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => { dialog.remove(); trigger.focus(); });
+  toolbar.append(title, zoomOut, zoomIn, fit, close);
+  viewport.append(image); dialog.append(toolbar, viewport); document.body.append(dialog);
+  resize(); dialog.showModal(); close.focus();
+}
+
 // Image groups stay in the course, with one visible diagram at a time.
 function diagramCarouselEl(group, items, resolver) {
   const section = document.createElement('section');
@@ -260,7 +293,7 @@ function diagramCarouselEl(group, items, resolver) {
   heading.classList.remove('reveal');
   section.append(heading, controls);
   const slides = items.map((item, index) => {
-    const slide = walkPartEl(item, resolver, index);
+    const slide = walkPartEl(item, resolver, index, 'h3');
     slide.classList.remove('reveal');
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', 'slide');
@@ -270,13 +303,8 @@ function diagramCarouselEl(group, items, resolver) {
     const image = panel.querySelector('img');
     const zoom = document.createElement('button');
     zoom.type = 'button'; zoom.className = 'diagram-zoom';
-    zoom.textContent = 'Zoom'; zoom.setAttribute('aria-pressed', 'false');
-    zoom.addEventListener('click', () => {
-      const full = panel.classList.toggle('diagram-full');
-      image.style.width = full ? item.width + 'px' : '100%';
-      zoom.textContent = full ? 'Fit' : 'Zoom';
-      zoom.setAttribute('aria-pressed', String(full));
-    });
+    zoom.textContent = 'Enlarge diagram';
+    zoom.addEventListener('click', () => openDiagram(item, zoom));
     // Zoom here rather than sending the reader to a separate viewer.
     slide.querySelector('a[href^="reference.html"]')?.replaceWith(zoom);
     section.append(slide);
@@ -342,7 +370,7 @@ function walkthroughEl(chapter, resolver) {
       // Keep the connective bridges between parts, but skip the one on a group's
       // first part — it introduces the section, which the header already does.
       if (item.bridge && i > 0) wrap.appendChild(bridgeEl(item.bridge));
-      wrap.appendChild(walkPartEl(item, resolver, idx++));
+      wrap.appendChild(walkPartEl(item, resolver, idx++, 'h3'));
     });
   });
 
@@ -350,7 +378,7 @@ function walkthroughEl(chapter, resolver) {
   items.forEach((item) => {
     if (claimed.has(item.id)) return;
     if (item.bridge) wrap.appendChild(bridgeEl(item.bridge));
-    wrap.appendChild(walkPartEl(item, resolver, idx++));
+    wrap.appendChild(walkPartEl(item, resolver, idx++, 'h3'));
   });
 
   return wrap;

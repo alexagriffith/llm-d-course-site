@@ -121,7 +121,7 @@ h1, h2, h3 { color: var(--text-heading); margin: 0; }
 /* ---------- chapter walkthrough (single reading column) ---------- */
 .walkthrough {
   display: flex; flex-direction: column;
-  gap: var(--space-8);
+  gap: 40px;
   max-width: 760px;
   padding-top: var(--space-6);
 }
@@ -293,9 +293,47 @@ main { padding-bottom: var(--space-8); }
 .diagram-carousel .walk-part[hidden] { display:none; }
 .diagram-carousel .walk-title { font-size:26px; }
 .diagram-carousel .panel { max-height: min(65vh,640px); overflow:auto; background:var(--surface-card); }
-.diagram-carousel .panel:not(.diagram-full) img { max-height:min(65vh,640px); object-fit:contain; }
+
 .diagram-carousel .diagram-full img { max-width:none; }
 .diagram-zoom { align-self:flex-start; }
 .diagram-carousel button:focus-visible { outline:2px solid var(--link); outline-offset:3px; }
 
 .diagram-carousel .walk-group-head { margin-bottom:20px; }
+
+/* Reading hierarchy and accessible, in-page image enlargement. */
+:root { color-scheme:light; }
+[data-theme="dark"] { color-scheme:dark; }
+h1,h2,h3 { text-wrap:balance; }
+.walk-title { font-size:28px; line-height:1.25; }
+.walk-group-title { font-size:34px; }
+.walk-details-summary { font:500 14px/1.45 var(--font-sans); text-transform:none; letter-spacing:normal; }
+.chapter-nav-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 24px; }
+.chapter-nav-list a { font:500 16px/1.45 var(--font-sans); }
+.chapter-meta { font:500 13px/1.4 var(--font-sans); text-transform:none; letter-spacing:normal; }
+.walk-part { scroll-margin-top:24px; }
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--link); outline-offset:4px; }
+.skip-link { position:fixed; top:8px; left:8px; z-index:100; padding:10px 16px; background:var(--surface-card); color:var(--link); transform:translateY(-150%); font:var(--text-ui); }
+.skip-link:focus { transform:none; }
+.diagram-carousel .panel { cursor:auto; }
+.diagram-carousel .panel img { max-width:none; }
+.diagram-reader { width:calc(100vw - 40px); max-width:1600px; height:calc(100dvh - 40px); max-height:none; padding:0; border:1px solid var(--grid-line-strong); border-radius:10px; background:var(--paper); color:var(--text-body); }
+.diagram-reader[open] { display:flex; flex-direction:column; }
+.diagram-reader::backdrop { background:#0009; }
+.diagram-reader-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--grid-line); font:var(--text-ui); }
+.diagram-reader-toolbar strong { flex:1; min-width:160px; }
+.diagram-reader-toolbar button { font:inherit; padding:8px 12px; border:1px solid var(--grid-line-strong); background:var(--surface-card); color:var(--text-heading); border-radius:6px; cursor:pointer; min-height:40px; }
+.diagram-reader-toolbar button:disabled { opacity:.45; cursor:default; }
+.diagram-reader-viewport { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; background:var(--surface-card); }
+.diagram-reader img { display:block; max-width:none; height:auto; margin-inline:auto; }
+@media(max-width:640px) {
+ .chapter-nav-list { grid-template-columns:1fr; }
+ .wrap { padding-inline:20px; }
+ .walk-title { font-size:25px; }
+ .walk-group-title { font-size:29px; }
+ .diagram-reader { width:calc(100vw - 16px); height:calc(100dvh - 16px); }
+}
+@media(prefers-reduced-motion:reduce) {
+ html { scroll-behavior:auto; }
+ *,*::before,*::after { transition:none!important; }
+ .reveal { opacity:1; transform:none; }
+}

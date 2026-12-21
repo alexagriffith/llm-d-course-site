@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   gap: 8px;
   margin: 24px 0;
-  font: 14px/1.4 system-ui, sans-serif;
+  font: 14px/1.4 var(--font-sans, system-ui), sans-serif;
 }
 .course-navigation a {
   display: inline-flex;
@@ -18,7 +18,7 @@
 .course-navigation a:hover { border-color: currentColor; }
 .course-navigation a[aria-current="page"] {
   border-color: currentColor;
-  background: var(--mix-tint, #27213a);
+  background: var(--mix-wash, #27213a);
   color: var(--text-heading, #f6f4ff);
   font-weight: 700;
 }
