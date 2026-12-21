@@ -333,70 +333,109 @@
             "id": "routing-routes-and-pods",
             "title": "Routes and model pods",
             "lead": "Part 1 of 3: HTTPRoute attachment, backend references and the model-pod selector. Open the full-size view for YAML detail.",
-            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-01.png",
-            "imageSha256": "3974dd3ea9b6c485f34736c9ea97c627ca12661a06e82a2a8cb89d4066a7f1d3",
+            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-2134812420245729412-01.png",
+            "imageSha256": "48ed022573e239fc1cf85dbd559e1b446076211f7b8cfdb80b7b8079e992f8bd",
             "alt": "Three configuration views distinguish HTTPRoute parentRefs to Gateway, backendRefs to InferencePool, and the pool selector matching model-pod labels.",
             "width": 1600,
-            "height": 2000,
+            "height": 2300,
             "publication": {
               "platform": "X",
-              "url": "https://x.com/alexa_griffith_/status/2134802527518408827",
+              "url": "https://x.com/alexa_griffith_/status/2134812420245729412",
               "verifiedOn": "2026-12-20"
             },
             "details": {
               "summary": "Published three-page routing walkthrough",
               "points": [
-                "Page 1 of 3; the original published artwork is preserved.",
+                "Page 1 of 3; revised published layout with explanatory text and YAML beside the diagram.",
                 "Configuration references are distinct from per-request traffic. YAML is scoped excerpt material, not a complete deployment manifest.",
                 "Priority and fairness apply to the shown flow-control configuration; this is not a universal vLLM queue policy."
               ]
-            }
+            },
+            "revisionHistory": [
+              {
+                "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-01.png",
+                "imageSha256": "3974dd3ea9b6c485f34736c9ea97c627ca12661a06e82a2a8cb89d4066a7f1d3",
+                "width": 1600,
+                "height": 2000,
+                "publication": {
+                  "platform": "X",
+                  "url": "https://x.com/alexa_griffith_/status/2134802527518408827",
+                  "verifiedOn": "2026-12-20"
+                }
+              }
+            ]
           },
           {
             "id": "routing-picker-service",
             "title": "The pool\u2019s Endpoint Picker",
             "lead": "Part 2 of 3: the pool\u2019s Endpoint Picker Service reference and the Service\u2019s pod selector. Open the full-size view for YAML detail.",
-            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-02.png",
-            "imageSha256": "17da5597cc8ea1fa6aefd41cbb868c9f5ff21b670701025ef5e16bc2269a07b4",
+            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-2134812420245729412-02.png",
+            "imageSha256": "36ce238e3f8377dab22369d675755db64c5e88add4b35a5bb5884f5cc3af37c7",
             "alt": "Two configuration views distinguish InferencePool endpointPickerRef to the Endpoint Picker Service and that Service selecting Endpoint Picker pods.",
             "width": 1600,
-            "height": 2000,
+            "height": 1600,
             "publication": {
               "platform": "X",
-              "url": "https://x.com/alexa_griffith_/status/2134802527518408827",
+              "url": "https://x.com/alexa_griffith_/status/2134812420245729412",
               "verifiedOn": "2026-12-20"
             },
             "details": {
               "summary": "Published three-page routing walkthrough",
               "points": [
-                "Page 2 of 3; the original published artwork is preserved.",
+                "Page 2 of 3; revised published layout with explanatory text and YAML beside the diagram.",
                 "Configuration references are distinct from per-request traffic. YAML is scoped excerpt material, not a complete deployment manifest.",
                 "Priority and fairness apply to the shown flow-control configuration; this is not a universal vLLM queue policy."
               ]
-            }
+            },
+            "revisionHistory": [
+              {
+                "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-02.png",
+                "imageSha256": "17da5597cc8ea1fa6aefd41cbb868c9f5ff21b670701025ef5e16bc2269a07b4",
+                "width": 1600,
+                "height": 2000,
+                "publication": {
+                  "platform": "X",
+                  "url": "https://x.com/alexa_griffith_/status/2134802527518408827",
+                  "verifiedOn": "2026-12-20"
+                }
+              }
+            ]
           },
           {
             "id": "routing-request-and-priority",
             "title": "A request and its priority",
             "lead": "Part 3 of 3: per-request endpoint selection and objective-based priority when flow control is enabled. Open the full-size view for YAML detail.",
-            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-03.png",
-            "imageSha256": "5d2fe4b8703ede3dd22354c25f987fb62d0679dcb8af41d2fabff094dae4bd06",
+            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-2134812420245729412-03.png",
+            "imageSha256": "d625d996f32b43d502f7962c946d2ac71f3e822b3a5c0af24c86999b6e3a5544",
             "alt": "Gateway proxy consults Endpoint Picker, receives a chosen address, then forwards to vLLM; a separate flow-control example looks up objective priority and combines it with fairness identity.",
             "width": 1600,
-            "height": 2000,
+            "height": 1600,
             "publication": {
               "platform": "X",
-              "url": "https://x.com/alexa_griffith_/status/2134802527518408827",
+              "url": "https://x.com/alexa_griffith_/status/2134812420245729412",
               "verifiedOn": "2026-12-20"
             },
             "details": {
               "summary": "Published three-page routing walkthrough",
               "points": [
-                "Page 3 of 3; the original published artwork is preserved.",
+                "Page 3 of 3; revised published layout with explanatory text and YAML beside the diagram.",
                 "Configuration references are distinct from per-request traffic. YAML is scoped excerpt material, not a complete deployment manifest.",
                 "Priority and fairness apply to the shown flow-control configuration; this is not a universal vLLM queue policy."
               ]
-            }
+            },
+            "revisionHistory": [
+              {
+                "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-03.png",
+                "imageSha256": "5d2fe4b8703ede3dd22354c25f987fb62d0679dcb8af41d2fabff094dae4bd06",
+                "width": 1600,
+                "height": 2000,
+                "publication": {
+                  "platform": "X",
+                  "url": "https://x.com/alexa_griffith_/status/2134802527518408827",
+                  "verifiedOn": "2026-12-20"
+                }
+              }
+            ]
           }
         ]
       },
