@@ -584,7 +584,7 @@
       "title": "Admission before model-server selection",
       "course": "foundations",
       "group": "Endpoint Picker: admission",
-      "body": "The Endpoint Picker runs admission checks before model-server selection. This published revision shows the checks conceptually; Admitter plugins are evaluated in sequence, despite their side-by-side presentation here.",
+      "body": "The Endpoint Picker runs admission checks before selecting a model server. The checks run in sequence; the side-by-side boxes show separate checks, not parallel execution.",
       "post": "Admission with @_llm_d_\n\nWhat happens before llm-d chooses a model server?\n\nThe Endpoint Picker first checks whether to admit the request. It runs the admission controller, finds model servers that can serve the request, applies any configured screeners, and runs any configured Admitter plugins.\n\nA request that passes all four stages proceeds to model-server selection.",
       "src": "endpoint-admission.mp4",
       "poster": "posters/endpoint-admission.jpg",

@@ -35,7 +35,13 @@
               "ch1-5-p1",
               "ch1-5-p2",
               "ch1-6-p1",
-              "ch1-k8s",
+              "ch1-k8s"
+            ]
+          },
+          {
+            "id": "routing-references",
+            "title": "Routing reference diagrams",
+            "items": [
               "routing-configuration-reference",
               "routing-routes-and-pods",
               "routing-picker-service",
@@ -265,7 +271,7 @@
           {
             "id": "endpoint-admission",
             "title": "Admission before model-server selection",
-            "lead": "The Endpoint Picker runs admission checks before model-server selection. This published revision shows the checks conceptually; Admitter plugins are evaluated in sequence, despite their side-by-side presentation here.",
+            "lead": "The Endpoint Picker runs admission checks before selecting a model server. The checks run in sequence; the side-by-side boxes show separate checks, not parallel execution.",
             "src": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/endpoint-admission.mp4",
             "poster": "shorts/posters/endpoint-admission.jpg",
             "publication": {
@@ -277,9 +283,10 @@
             "width": 1920,
             "height": 1080,
             "details": {
-              "summary": "Original published explanation",
+              "summary": "Admission before endpoint selection",
               "points": [
-                "The Endpoint Picker runs admission checks before model-server selection. This published revision shows the checks conceptually; Admitter plugins are evaluated in sequence, despite their side-by-side presentation here."
+                "Admission plugins evaluate the request in sequence.",
+                "A passed check lets the request continue to the next check; it does not guarantee that a model server will serve it."
               ]
             }
           },
@@ -298,7 +305,7 @@
             "width": 1920,
             "height": 1080,
             "details": {
-              "summary": "Original published explanation",
+              "summary": "When the admission controller rejects a request",
               "points": [
                 "The admission controller can reject a sheddable request at a configured load threshold. Passing this check permits later checks; it does not guarantee serving."
               ]

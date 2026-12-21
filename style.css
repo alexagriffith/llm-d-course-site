@@ -281,3 +281,7 @@ main { padding-bottom: var(--space-8); }
 
 /* Course cards use the theme accent regardless of browser visit history. */
 .chapter-card:link,.chapter-card:visited,.chapter-card .chapter-title{color:var(--link)}
+
+.course-guidance{max-width:65ch;margin:0 0 1.5rem;font:var(--text-ui);font-family:var(--font-sans);color:var(--text-body);line-height:1.6}
+/* Keep course choices and lesson sections ahead of decorative artwork on phones. */
+@media(max-width:820px){.hero-figure{display:none}}
