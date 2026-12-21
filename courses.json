@@ -3,35 +3,35 @@
     "id": "inference-fundamentals",
     "title": "Inference fundamentals",
     "href": "chapter.html?c=inference-fundamentals",
-    "description": "Start with a request, then explore GPU memory, multiple GPUs and the serving system.",
+    "description": "Requests, GPU memory and parallelism.",
     "action": "Start here \u2192"
   },
   {
     "id": "foundations",
     "title": "llm-d foundations",
     "href": "chapter.html?c=chapter-01",
-    "description": "See how llm-d routes requests and how its Gateway, InferencePool and Endpoint Picker connect.",
+    "description": "Routing, Kubernetes objects and endpoint selection.",
     "action": "Start course \u2192"
   },
   {
     "id": "shared-inference",
     "title": "Shared inference",
     "href": "shorts/shared-inference.html",
-    "description": "Follow live requests and queued background work, from submission to retrieving a result.",
+    "description": "Live requests, batch jobs and shared model servers.",
     "action": "Start course \u2192"
   },
   {
     "id": "flow-control",
     "title": "Flow control",
     "href": "shorts/flow-control.html",
-    "description": "Understand admission, waiting, priority and fairness when requests share limited capacity.",
+    "description": "Admission, queues, priority and fairness.",
     "action": "Start course \u2192"
   },
   {
     "id": "red-hat-ai-platform",
     "title": "Red Hat AI inference platform",
     "href": "chapter.html?c=red-hat-ai-platform",
-    "description": "Explore the inference platform and the resources created when you deploy a model.",
+    "description": "The platform and model deployment.",
     "action": "Open chapter \u2192"
   }
 ]

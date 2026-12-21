@@ -40,7 +40,7 @@
           },
           {
             "id": "routing-references",
-            "title": "Routing reference diagrams",
+            "title": "Static diagrams",
             "items": [
               "routing-configuration-reference",
               "routing-routes-and-pods",
@@ -60,7 +60,9 @@
             "id": "flow-control",
             "title": "Admission and queueing",
             "items": [
-              "fc-epp"
+              "fc-epp",
+              "endpoint-admission",
+              "endpoint-admission-controller"
             ]
           }
         ],

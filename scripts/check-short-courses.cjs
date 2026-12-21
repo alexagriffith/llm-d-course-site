@@ -28,6 +28,17 @@ assert(fs.readFileSync(path.join(dir,'inference-basics.html'),'utf8').includes("
 console.log('PASS: one fundamentals course, complete section coverage, exact media bindings and preserved old lesson anchors.');
 
 for(const chapter of JSON.parse(fs.readFileSync(path.join(root,'chapters.json'))).course.chapters){
+ if(chapter.groups?.length){
+  const ids=chapter.items.map(item=>item.id);
+  const assigned=chapter.groups.flatMap(group=>group.items);
+  assert(assigned.length===new Set(assigned).size,'Lesson appears in multiple sections: '+chapter.id);
+  assert(ids.length===assigned.length&&ids.every(id=>assigned.includes(id)),'Every lesson needs an explicit section: '+chapter.id);
+  for(const group of chapter.groups){
+   const mediaKinds=new Set(group.items.map(id=>Boolean(chapter.items.find(item=>item.id===id)?.image)));
+   assert(mediaKinds.size<=1,'Static images and videos need separate sections: '+group.id);
+  }
+ }
+
  for(const item of chapter.items.filter(x=>x.image)){
   assert(isPublicLesson(item),'Missing static-reference release evidence '+item.id);
   assert(/^[a-f0-9]{64}$/.test(item.imageSha256),'Missing image hash '+item.id);
