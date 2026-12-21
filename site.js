@@ -241,6 +241,66 @@ function chapterNavEl(groups) {
   return nav;
 }
 
+// Image groups stay in the course, with one visible diagram at a time.
+function diagramCarouselEl(group, items, resolver) {
+  const section = document.createElement('section');
+  section.className = 'diagram-carousel';
+  section.setAttribute('aria-label', group.title);
+  section.setAttribute('aria-roledescription', 'carousel');
+  const controls = document.createElement('div');
+  controls.className = 'diagram-controls';
+  const previous = document.createElement('button');
+  previous.type = 'button'; previous.textContent = '← Previous';
+  const next = document.createElement('button');
+  next.type = 'button'; next.textContent = 'Next →';
+  const count = document.createElement('span');
+  count.setAttribute('aria-live', 'polite');
+  controls.append(previous, count, next);
+  const heading = groupHeadEl(group);
+  heading.classList.remove('reveal');
+  section.append(heading, controls);
+  const slides = items.map((item, index) => {
+    const slide = walkPartEl(item, resolver, index);
+    slide.classList.remove('reveal');
+    slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'slide');
+    slide.setAttribute('aria-label', `${index + 1} of ${items.length}`);
+    slide.querySelector('.walk-lead')?.remove();
+    const panel = slide.querySelector('.panel');
+    const image = panel.querySelector('img');
+    const zoom = document.createElement('button');
+    zoom.type = 'button'; zoom.className = 'diagram-zoom';
+    zoom.textContent = 'Zoom'; zoom.setAttribute('aria-pressed', 'false');
+    zoom.addEventListener('click', () => {
+      const full = panel.classList.toggle('diagram-full');
+      image.style.width = full ? item.width + 'px' : '100%';
+      zoom.textContent = full ? 'Fit' : 'Zoom';
+      zoom.setAttribute('aria-pressed', String(full));
+    });
+    // Zoom here rather than sending the reader to a separate viewer.
+    slide.querySelector('a[href^="reference.html"]')?.replaceWith(zoom);
+    section.append(slide);
+    return slide;
+  });
+  let current = 0;
+  function show(index) {
+    current = index;
+    slides.forEach((slide, i) => { slide.hidden = i !== current; });
+    count.textContent = `${current + 1} / ${slides.length}`;
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+  }
+  previous.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  function followHash() {
+    const index = items.findIndex(item => '#' + item.id === location.hash);
+    if (index >= 0) show(index);
+  }
+  show(0); followHash();
+  window.addEventListener('hashchange', followHash);
+  return section;
+}
+
 // Render a chapter as an ordered, embedded walkthrough, with a bridge line
 // leading into each part that has one. When the chapter defines `groups`, the
 // parts are rendered under meta sub-section headers (in group order) and a
@@ -268,6 +328,12 @@ function walkthroughEl(chapter, resolver) {
 
   let idx = 0;
   groups.forEach((group) => {
+    const groupItems = (group.items || []).map(id => byId.get(id)).filter(Boolean);
+    if (groupItems.length && groupItems.every(item => item.image)) {
+      groupItems.forEach(item => claimed.add(item.id));
+      wrap.appendChild(diagramCarouselEl(group, groupItems, resolver));
+      return;
+    }
     wrap.appendChild(groupHeadEl(group));
     (group.items || []).forEach((id, i) => {
       const item = byId.get(id);

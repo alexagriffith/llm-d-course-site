@@ -52,4 +52,5 @@ console.log('PASS: static references have public-release evidence, hashes, descr
 
 assert(fs.existsSync(path.join(root,'reference.html')),'Missing full-resolution reference viewer');
 assert(fs.readFileSync(path.join(root,'site.js'),'utf8').includes("'reference.html?id=' + encodeURIComponent(item.id)"),'Static viewer link is missing');
-console.log('PASS: static references open the image viewer, not an attachment-download URL.');
+assert(fs.readFileSync(path.join(root,'site.js'),'utf8').includes('diagramCarouselEl(group, groupItems, resolver)'),'Static groups must render inline as a carousel');
+console.log('PASS: static groups use an inline carousel; legacy viewer links remain available.');
