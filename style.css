@@ -337,3 +337,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
  *,*::before,*::after { transition:none!important; }
  .reveal { opacity:1; transform:none; }
 }
+
+.course-readings { display:grid; gap:16px; scroll-margin-top:24px; }

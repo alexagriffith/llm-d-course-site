@@ -54,3 +54,14 @@ assert(fs.existsSync(path.join(root,'reference.html')),'Missing full-resolution 
 assert(fs.readFileSync(path.join(root,'site.js'),'utf8').includes("'reference.html?id=' + encodeURIComponent(item.id)"),'Static viewer link is missing');
 assert(fs.readFileSync(path.join(root,'site.js'),'utf8').includes('diagramCarouselEl(group, groupItems, resolver)'),'Static groups must render inline as a carousel');
 console.log('PASS: static groups use an inline carousel; legacy viewer links remain available.');
+
+for (const chapter of JSON.parse(fs.readFileSync(path.join(root,'chapters.json'))).course.chapters) {
+ const urls=new Set();
+ for (const reading of chapter.readings||[]) {
+  assert(reading.title?.trim(),'Reading needs a title');
+  assert(/^https:\/\//.test(reading.href),'Reading needs an HTTPS URL');
+  assert(reading.publication?.url===reading.href && reading.publication.verifiedOn,'Reading must point to its verified published source');
+  assert(!urls.has(reading.href),'Duplicate reading'); urls.add(reading.href);
+ }
+}
+console.log('PASS: reading links use verified canonical publications without duplicating article drafts.');

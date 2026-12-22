@@ -14,3 +14,5 @@ Eligible finished lessons enter `lessons.json` through either verified public pu
 6. Commit only the intended files, push to `main` as authorized, and verify GitHub Pages plus the live media URL. Update the canonical work log.
 
 Keep the paired `shared-inference/policy-lab/` and benchmark repository `learn/policy-lab/` sources synchronized when their animation changes. New policy examples can be maintained in the interactive learners before a social release, and their short-video chapters may enter the course after verified publication or explicit clearance for public site release.
+
+Published articles may be linked in the relevant course’s Reading section using their verified canonical publication URL. Label this as a reading link; it does not archive the full article or authorize republishing an older local draft.

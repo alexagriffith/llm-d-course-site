@@ -149,7 +149,7 @@
           },
           {
             "id": "ch1-5-p1",
-            "label": "1.5 \u00b7 Part 1",
+            "label": "1.5 · Part 1",
             "title": "Inside HTTPRoute",
             "lead": "A closer look at HTTPRoute on its own: how it matches a request by path prefix and headers and points it at a backend.",
             "src": "01.5-part1-into-inferencepool.mp4",
@@ -165,7 +165,7 @@
           },
           {
             "id": "ch1-5-p2",
-            "label": "1.5 \u00b7 Part 2",
+            "label": "1.5 · Part 2",
             "title": "Inside InferencePool",
             "lead": "What InferencePool declares, and how the Endpoint Picker routes a request to a ready pod using policies and live metrics like queue depth and cache use.",
             "src": "01.5-part2-inside-inferencepool.mp4",
@@ -181,7 +181,7 @@
           },
           {
             "id": "ch1-6-p1",
-            "label": "1.6 \u00b7 Part 1",
+            "label": "1.6 · Part 1",
             "title": "Inside InferenceObjective",
             "lead": "What an InferenceObjective declares, and how the Endpoint Picker reads the priority for a request from the objective named in the header.",
             "src": "01.6-part1-inside-inferenceobjective.mp4",
@@ -220,7 +220,7 @@
               "points": [
                 "The gateway asks the Endpoint Picker to choose an endpoint, then forwards the request to the selected model server.",
                 "In this utilization-detector example, reported queue depth and KV-cache use supply the saturation signal.",
-                "Flow control holds queued requests when pool saturation reaches their priority band\u2019s dispatch ceiling. This can happen before every endpoint is saturated.",
+                "Flow control holds queued requests when pool saturation reaches their priority band’s dispatch ceiling. This can happen before every endpoint is saturated.",
                 "When the band can dispatch, a request proceeds to endpoint selection. Configured routing policies choose its destination; passing the dispatch gate does not guarantee immediate model execution."
               ]
             },
@@ -341,7 +341,7 @@
           {
             "id": "routing-routes-and-pods",
             "title": "Routes and model pods",
-            "lead": "Connect a request\u2019s route to its Gateway, InferencePool and model pods.",
+            "lead": "Connect a request’s route to its Gateway, InferencePool and model pods.",
             "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-2134812420245729412-01.png",
             "imageSha256": "48ed022573e239fc1cf85dbd559e1b446076211f7b8cfdb80b7b8079e992f8bd",
             "alt": "Three configuration views distinguish HTTPRoute parentRefs to Gateway, backendRefs to InferencePool, and the pool selector matching model-pod labels.",
@@ -356,8 +356,8 @@
               "summary": "How the route identifies model pods",
               "points": [
                 "HTTPRoute parentRefs identifies the Gateway that serves the route.",
-                "The route\u2019s backendRefs identifies an InferencePool.",
-                "The pool\u2019s selector matches labels on the model pods."
+                "The route’s backendRefs identifies an InferencePool.",
+                "The pool’s selector matches labels on the model pods."
               ]
             },
             "revisionHistory": [
@@ -376,7 +376,7 @@
           },
           {
             "id": "routing-picker-service",
-            "title": "The pool\u2019s Endpoint Picker",
+            "title": "The pool’s Endpoint Picker",
             "lead": "Connect an InferencePool to the Endpoint Picker that selects a model pod.",
             "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-2134812420245729412-02.png",
             "imageSha256": "36ce238e3f8377dab22369d675755db64c5e88add4b35a5bb5884f5cc3af37c7",
@@ -391,8 +391,8 @@
             "details": {
               "summary": "How the pool finds its Endpoint Picker",
               "points": [
-                "The pool\u2019s endpointPickerRef identifies the Endpoint Picker Service and port.",
-                "The Service\u2019s selector identifies the Endpoint Picker pods that receive endpoint-selection calls."
+                "The pool’s endpointPickerRef identifies the Endpoint Picker Service and port.",
+                "The Service’s selector identifies the Endpoint Picker pods that receive endpoint-selection calls."
               ]
             },
             "revisionHistory": [
@@ -412,7 +412,7 @@
           {
             "id": "routing-request-and-priority",
             "title": "A request and its priority",
-            "lead": "Follow endpoint selection and see where a request\u2019s configured priority comes from.",
+            "lead": "Follow endpoint selection and see where a request’s configured priority comes from.",
             "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-routing-walkthrough-2134812420245729412-03.png",
             "imageSha256": "d625d996f32b43d502f7962c946d2ac71f3e822b3a5c0af24c86999b6e3a5544",
             "alt": "Gateway proxy consults Endpoint Picker, receives a chosen address, then forwards to vLLM; a separate flow-control example looks up objective priority and combines it with fairness identity.",
@@ -427,8 +427,8 @@
               "summary": "From endpoint selection to request forwarding",
               "points": [
                 "The Gateway proxy asks the Endpoint Picker to select a model pod.",
-                "The Picker returns the selected pod\u2019s address; the proxy forwards the request to that pod.",
-                "With flow control enabled, the named InferenceObjective supplies the priority; that priority and the request\u2019s fairness identity form the flow key."
+                "The Picker returns the selected pod’s address; the proxy forwards the request to that pod.",
+                "With flow control enabled, the named InferenceObjective supplies the priority; that priority and the request’s fairness identity form the flow key."
               ]
             },
             "revisionHistory": [
@@ -453,12 +453,12 @@
         "items": [
           {
             "id": "rhaii-p1",
-            "title": "Part 1 \u2014 Inference platform",
+            "title": "Part 1 — Inference platform",
             "src": "rhaii-part1.mp4"
           },
           {
             "id": "rhaii-p2",
-            "title": "Part 2 \u2014 Model deployment",
+            "title": "Part 2 — Model deployment",
             "src": "rhaii-part2-web-15mb.mp4"
           }
         ]
@@ -618,6 +618,18 @@
             "id": "agents",
             "title": "Agents in production",
             "src": "agents-in-production.mp4"
+          }
+        ],
+        "readings": [
+          {
+            "title": "The decisions behind serving a model",
+            "href": "https://x.com/alexa_griffith_/status/2123889056094532007",
+            "publication": {
+              "platform": "X Article",
+              "url": "https://x.com/alexa_griffith_/status/2123889056094532007",
+              "publishedOn": "2026-11-20",
+              "verifiedOn": "2026-12-22"
+            }
           }
         ]
       }

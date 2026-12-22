@@ -329,6 +329,22 @@ function diagramCarouselEl(group, items, resolver) {
   return section;
 }
 
+// Link to the canonical published article; do not substitute an older draft.
+function appendReadings(wrap, readings = []) {
+  if (!readings.length) return;
+  const section = document.createElement('section');
+  section.className = 'course-readings'; section.id = 'readings';
+  const title = document.createElement('h2');
+  title.className = 'walk-group-title'; title.textContent = 'Reading';
+  section.append(title);
+  for (const reading of readings) {
+    const link = document.createElement('a');
+    link.href = reading.href; link.textContent = reading.title + ' ↗';
+    section.append(link);
+  }
+  wrap.append(section);
+}
+
 // Render a chapter as an ordered, embedded walkthrough, with a bridge line
 // leading into each part that has one. When the chapter defines `groups`, the
 // parts are rendered under meta sub-section headers (in group order) and a
@@ -346,13 +362,15 @@ function walkthroughEl(chapter, resolver) {
       if (item.bridge) wrap.appendChild(bridgeEl(item.bridge));
       wrap.appendChild(walkPartEl(item, resolver, i));
     });
+    appendReadings(wrap, chapter.readings);
     return wrap;
   }
 
   const byId = new Map(items.map((it) => [it.id, it]));
   const claimed = new Set();
 
-  wrap.appendChild(chapterNavEl(groups));
+  const navGroups = chapter.readings?.length ? [...groups, {id:'readings', title:'Reading'}] : groups;
+  wrap.appendChild(chapterNavEl(navGroups));
 
   let idx = 0;
   groups.forEach((group) => {
@@ -381,6 +399,7 @@ function walkthroughEl(chapter, resolver) {
     wrap.appendChild(walkPartEl(item, resolver, idx++, 'h3'));
   });
 
+  appendReadings(wrap, chapter.readings);
   return wrap;
 }
 
