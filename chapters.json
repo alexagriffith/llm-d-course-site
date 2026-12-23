@@ -461,6 +461,18 @@
             "title": "Part 2 — Model deployment",
             "src": "rhaii-part2-web-15mb.mp4"
           }
+        ],
+        "readings": [
+          {
+            "title": "Serving trillions of tokens a week with Red Hat AI",
+            "href": "https://www.redhat.com/en/blog/serving-trillions-tokens-week-red-hat-ai",
+            "publication": {
+              "platform": "Red Hat Blog",
+              "url": "https://www.redhat.com/en/blog/serving-trillions-tokens-week-red-hat-ai",
+              "publishedOn": "2026-12-22",
+              "verifiedOn": "2026-12-22"
+            }
+          }
         ]
       },
       {
@@ -500,6 +512,13 @@
             "items": [
               "basics-decisions",
               "agents"
+            ]
+          },
+          {
+            "id": "memory-diagrams",
+            "title": "Diagrams",
+            "items": [
+              "gpu-memory-reference"
             ]
           }
         ],
@@ -618,6 +637,22 @@
             "id": "agents",
             "title": "Agents in production",
             "src": "agents-in-production.mp4"
+          },
+          {
+            "id": "gpu-memory-reference",
+            "title": "What’s inside GPU memory?",
+            "lead": "Model weights, activations, temporary buffers and the KV cache share GPU memory. Enlarge the diagram to read each example.",
+            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/gpu-memory-reference.png",
+            "imageSha256": "3b69474bddc4b6a823138df0aa4425e77d0ede9da95abc02c93ca2462ea8c24c",
+            "width": 1080,
+            "height": 2000,
+            "alt": "GPU memory contains model weights, activations and temporary buffers, and cached attention keys and values. Examples show loading weights, a linear-layer calculation and storing keys and values for later attention steps.",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2135569670967054779",
+              "publishedOn": "2026-12-22",
+              "verifiedOn": "2026-12-22"
+            }
           }
         ],
         "readings": [
