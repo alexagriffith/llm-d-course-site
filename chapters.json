@@ -518,7 +518,9 @@
             "id": "memory-diagrams",
             "title": "Diagrams",
             "items": [
-              "gpu-memory-reference"
+              "gpu-memory-reference",
+              "parallelism-reference",
+              "wide-ep-reference"
             ]
           }
         ],
@@ -652,6 +654,36 @@
               "url": "https://x.com/alexa_griffith_/status/2135569670967054779",
               "publishedOn": "2026-12-22",
               "verifiedOn": "2026-12-22"
+            }
+          },
+          {
+            "id": "parallelism-reference",
+            "title": "Parallelism methods",
+            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/parallelism-reference.jpg",
+            "imageSha256": "9f4e9a57263029be569bad4194afc0eb04e66205fb713367864f9b366e3754d2",
+            "alt": "Comparison of tensor, pipeline, context, data and expert parallelism. The examples show split weight tensors and summed partial results, consecutive layer stages, prompt tokens split across GPUs, independent model copies and tokens routed to selected experts.",
+            "width": 1535,
+            "height": 2048,
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2130458246250967042",
+              "publishedOn": "2026-12-08",
+              "verifiedOn": "2026-12-23"
+            }
+          },
+          {
+            "id": "wide-ep-reference",
+            "title": "Wide expert parallelism",
+            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/wide-ep-reference.png",
+            "imageSha256": "e7966637de69c5a10f45f135e995e8ccbd11f0eb8932b3079139e3ae757b4287",
+            "alt": "A wide expert parallelism example with two prefill groups and one decode group. Each GPU contains attention, KV cache and assigned experts. Purple dispatch and combine paths connect experts; a yellow arrow shows KV-cache transfer from prefill to decode.",
+            "width": 1966,
+            "height": 1929,
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2130458246250967042",
+              "publishedOn": "2026-12-08",
+              "verifiedOn": "2026-12-23"
             }
           }
         ],
