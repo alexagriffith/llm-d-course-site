@@ -27,4 +27,13 @@ for(const [i,item] of selected.entries()){
  const details=document.createElement('details'),summary=document.createElement('summary'),post=document.createElement('pre');summary.textContent=item.publication?.url?'Original post text':'Lesson notes';linkedText(post,item.post);details.append(summary,post);
  card.append(group,title,intro,player,message,tools,details);root.append(card);
 }
+const readings=data.readings?.[document.body.dataset.course]||[];
+if(readings.length){
+ const section=document.createElement('section');section.id='readings';
+ const heading=document.createElement('h2');heading.textContent='Reading';
+ const list=document.createElement('ul');
+ for(const reading of readings){const item=document.createElement('li'),link=document.createElement('a');link.href=reading.href;link.textContent=reading.title;item.append(link);list.append(item)}
+ section.append(heading,list);root.append(section);
+ const link=document.createElement('a');link.href='#readings';link.textContent='Reading';nav.append(link);
+}
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();

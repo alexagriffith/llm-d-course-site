@@ -55,7 +55,7 @@ assert(fs.readFileSync(path.join(root,'site.js'),'utf8').includes("'reference.ht
 assert(fs.readFileSync(path.join(root,'site.js'),'utf8').includes('diagramCarouselEl(group, groupItems, resolver)'),'Static groups must render inline as a carousel');
 console.log('PASS: static groups use an inline carousel; legacy viewer links remain available.');
 
-for (const chapter of JSON.parse(fs.readFileSync(path.join(root,'chapters.json'))).course.chapters) {
+for (const chapter of [...JSON.parse(fs.readFileSync(path.join(root,'chapters.json'))).course.chapters, ...Object.entries(data.readings||{}).map(([id,readings])=>{assert(shortCourses.has(id),'Unknown reading course '+id);return {id,readings}})]) {
  const urls=new Set();
  for (const reading of chapter.readings||[]) {
   assert(reading.title?.trim(),'Reading needs a title');

@@ -620,5 +620,19 @@
       "height": 1080
     }
   ],
-  "policySource": "llm-d-router d4b8afd3"
+  "policySource": "llm-d-router d4b8afd3",
+  "readings": {
+    "flow-control": [
+      {
+        "title": "llm-d flow control: Priority queuing for shared GPU inference",
+        "href": "https://developers.redhat.com/articles/2026/08/27/llm-d-flow-control-priority-queuing-for-shared-gpu-inference",
+        "publication": {
+          "platform": "Red Hat Developer",
+          "url": "https://developers.redhat.com/articles/2026/08/27/llm-d-flow-control-priority-queuing-for-shared-gpu-inference",
+          "publishedOn": "2026-08-27",
+          "verifiedOn": "2026-12-24"
+        }
+      }
+    ]
+  }
 }
