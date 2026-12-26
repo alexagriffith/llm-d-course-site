@@ -40,12 +40,14 @@
           },
           {
             "id": "routing-references",
-            "title": "Static diagrams",
+            "title": "Diagrams",
             "items": [
               "routing-configuration-reference",
               "routing-routes-and-pods",
               "routing-picker-service",
-              "routing-request-and-priority"
+              "routing-request-and-priority",
+              "routing-flow-reference",
+              "routing-request-motion"
             ]
           },
           {
@@ -444,6 +446,44 @@
                 }
               }
             ]
+          },
+          {
+            "id": "routing-flow-reference",
+            "title": "Request flow with flow control",
+            "lead": "Headers identify a queue; dispatch gating precedes endpoint selection and proxy forwarding.",
+            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-request-flow-reference.png",
+            "imageSha256": "91522c6e163a283c81a1f062e025a8a9c1514eb3e2cf061e225c6b468b6cf94d",
+            "width": 1888,
+            "height": 1866,
+            "alt": "Four panels follow request A1: its objective and fairness identity select a priority-band queue; a dispatch ceiling holds or releases it; the Endpoint Picker scores eligible model servers; the proxy forwards to the selected endpoint. Scores and addresses are examples.",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2134810757850112041",
+              "publishedOn": "2026-12-20",
+              "verifiedOn": "2026-12-26"
+            },
+            "details": {
+              "summary": "This configuration",
+              "points": [
+                "The example uses a priority-band dispatch ceiling and header-based proxy forwarding."
+              ]
+            }
+          },
+          {
+            "id": "routing-request-motion",
+            "title": "Following a request",
+            "lead": "Follow queue assignment, dispatch, endpoint selection and proxy forwarding.",
+            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/llmd-request-flow.gif",
+            "imageSha256": "6ba60733aa8a1bdde52ee769ff74585230abd7532c646b0e3297fdda0d78e271",
+            "width": 1888,
+            "height": 1868,
+            "alt": "Four looping panels show request headers identifying a queue, a dispatch gate holding or releasing the request, the Endpoint Picker selecting a model server, and the proxy forwarding to that endpoint.",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2135172098771616224",
+              "publishedOn": "2026-12-21",
+              "verifiedOn": "2026-12-26"
+            }
           }
         ]
       },
@@ -504,6 +544,13 @@
               "basics-parallelism",
               "gpu-par",
               "basics-common-parallelisms"
+            ]
+          },
+          {
+            "id": "inference-optimizations",
+            "title": "Inference optimizations",
+            "items": [
+              "basics-inference-optimizations"
             ]
           },
           {
@@ -684,6 +731,29 @@
               "url": "https://x.com/alexa_griffith_/status/2130458246250967042",
               "publishedOn": "2026-12-08",
               "verifiedOn": "2026-12-23"
+            }
+          },
+          {
+            "id": "basics-inference-optimizations",
+            "title": "Four serving techniques",
+            "lead": "Compare continuous batching, prefix caching, quantization and speculative decoding.",
+            "src": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/basics-inference-optimizations.mp4",
+            "poster": "shorts/posters/basics-inference-optimizations.jpg",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2136595119952236600",
+              "publishedOn": "2026-12-25",
+              "verifiedOn": "2026-12-26"
+            },
+            "videoSha256": "5ef136ef1c7ea91d4f223fc92bbfe8ba6ce81c65198c78cfdd8ed4885759c6d6",
+            "width": 1080,
+            "height": 1270,
+            "details": {
+              "summary": "Conditions",
+              "points": [
+                "Batching also needs token budget and free KV-cache space.",
+                "The small draft model shown is one speculative-decoding method."
+              ]
             }
           }
         ],

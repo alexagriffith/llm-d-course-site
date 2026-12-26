@@ -618,6 +618,27 @@
       "videoSha256": "a062ca8f95e1052b38f48c7ec8341354a4937efe05cdcab04c577ca710d616b9",
       "width": 1920,
       "height": 1080
+    },
+    {
+      "id": "basics-inference-optimizations",
+      "course": "inference-fundamentals",
+      "title": "Inference optimizations",
+      "group": "Inference fundamentals",
+      "body": "Compare continuous batching, prefix caching, quantization and speculative decoding. Batching also needs token budget and free KV-cache space.",
+      "post": "Common LLM inference optimizations to know - continuous batching, prefix caching, quantization, and speculative decoding.",
+      "src": "basics-inference-optimizations.mp4",
+      "poster": "posters/basics-inference-optimizations.jpg",
+      "learner": "https://alexagriffith.github.io/llm-d-course-site/chapter.html?c=inference-fundamentals#inference-optimizations",
+      "animation": null,
+      "publication": {
+        "platform": "X",
+        "url": "https://x.com/alexa_griffith_/status/2136595119952236600",
+        "publishedOn": "2026-12-25",
+        "verifiedOn": "2026-12-26"
+      },
+      "videoSha256": "5ef136ef1c7ea91d4f223fc92bbfe8ba6ce81c65198c78cfdd8ed4885759c6d6",
+      "width": 1080,
+      "height": 1270
     }
   ],
   "policySource": "llm-d-router d4b8afd3",

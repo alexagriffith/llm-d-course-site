@@ -57,7 +57,11 @@ function figureEl(item, resolver) {
     const v = document.createElement('video');
     v.controls = true; v.preload = 'none'; v.playsInline = true;
     v.src = resolver.src(item.src);
-    if (item.width && item.height) { v.width = item.width; v.height = item.height; v.style.height = 'auto'; }
+    if (item.width && item.height) {
+      v.width = item.width; v.height = item.height; v.style.height = 'auto';
+      v.style.aspectRatio = item.width + ' / ' + item.height;
+      if (item.height > item.width) { panel.style.maxWidth = 'calc(75vh * ' + item.width + ' / ' + item.height + ')'; panel.style.marginInline = 'auto'; }
+    }
     // Poster: a frame grabbed a few seconds in, so each tile shows a real image
     // without downloading the whole clip. Path mirrors src under assets/posters/.
     v.poster = item.poster || ('assets/posters/' + item.src.replace(/\.[^.]+$/, '.jpg'));
@@ -125,7 +129,11 @@ function walkPartEl(item, resolver, index, headingLevel = 'h2') {
     const v = document.createElement('video');
     v.controls = true; v.preload = 'none'; v.playsInline = true;
     v.src = resolver.src(item.src);
-    if (item.width && item.height) { v.width = item.width; v.height = item.height; v.style.height = 'auto'; }
+    if (item.width && item.height) {
+      v.width = item.width; v.height = item.height; v.style.height = 'auto';
+      v.style.aspectRatio = item.width + ' / ' + item.height;
+      if (item.height > item.width) { panel.style.maxWidth = 'calc(75vh * ' + item.width + ' / ' + item.height + ')'; panel.style.marginInline = 'auto'; }
+    }
     v.poster = item.poster || ('assets/posters/' + item.src.replace(/\.[^.]+$/, '.jpg'));
     panel.appendChild(v);
   } else {
