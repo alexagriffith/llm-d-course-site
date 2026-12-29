@@ -47,7 +47,8 @@
               "routing-picker-service",
               "routing-request-and-priority",
               "routing-flow-reference",
-              "routing-request-motion"
+              "routing-request-motion",
+              "round-robin-routing-reference"
             ]
           },
           {
@@ -483,6 +484,29 @@
               "url": "https://x.com/alexa_griffith_/status/2135172098771616224",
               "publishedOn": "2026-12-21",
               "verifiedOn": "2026-12-26"
+            }
+          },
+          {
+            "id": "round-robin-routing-reference",
+            "title": "Why round-robin falls short",
+            "lead": "Equal request counts can hide unequal work, cached prefixes and available KV cache space.",
+            "image": "https://github.com/alexagriffith/llm-d-course-site/releases/download/short-lessons-20261006/round-robin-routing-reference.png",
+            "imageSha256": "357087e371972240f7b00a17ac68dce1c143d9f24eee4143068366b5a24bb391",
+            "width": 1536,
+            "height": 2048,
+            "alt": "Five-panel comparison: round-robin sends six requests evenly to three servers, but token counts differ. A prefix-cache example sends work away from a matching prefix; a KV-cache example selects a nearly full server. A configurable combined score then selects a server using queue depth, KV cache use and prefix match.",
+            "publication": {
+              "platform": "X",
+              "url": "https://x.com/alexa_griffith_/status/2137632879366619363",
+              "publishedOn": "2026-12-28",
+              "verifiedOn": "2026-12-29"
+            },
+            "details": {
+              "summary": "Reading the example",
+              "points": [
+                "Server loads and scores are examples with equal scoring weights; configured weights can differ.",
+                "Token counts show unequal work. Input and output tokens have different processing costs."
+              ]
             }
           }
         ]
